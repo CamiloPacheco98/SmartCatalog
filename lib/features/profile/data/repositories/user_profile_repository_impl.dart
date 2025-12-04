@@ -25,7 +25,9 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
     if (imagePath.isNotEmpty) {
       await _firebaseStorageDatasource.uploadFile(path, imagePath);
     }
-    final imageUrl = await _firebaseStorageDatasource.getFileUrl(path);
+    final imageUrl = imagePath.isNotEmpty
+        ? await _firebaseStorageDatasource.getFileUrl(path)
+        : '';
     await _firestore
         .collection(FirestoreCollections.users)
         .doc(UserSession.instance.userId)
@@ -53,10 +55,13 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   ) async {
     final userId = UserSession.instance.userId;
     final path = 'users/$userId/profile.jpg';
+
     if (imagePath.isNotEmpty) {
       await _firebaseStorageDatasource.uploadFile(path, imagePath);
     }
-    final imageUrl = await _firebaseStorageDatasource.getFileUrl(path);
+    final imageUrl = imagePath.isNotEmpty
+        ? await _firebaseStorageDatasource.getFileUrl(path)
+        : '';
     await _firestore.collection(FirestoreCollections.users).doc(userId).update({
       'name': name,
       'lastName': lastName,
