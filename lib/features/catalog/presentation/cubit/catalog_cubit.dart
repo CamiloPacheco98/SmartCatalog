@@ -35,7 +35,10 @@ class CatalogCubit extends Cubit<CatalogState> {
 
   List<CartProductViewModel> _getProductsByPage(int page) {
     final catalog = CatalogSession.instance.catalog;
-    return catalog?.products ?? [];
+    return catalog?.products
+            .where((product) => product.pageIndex == page)
+            .toList() ??
+        [];
   }
 
   void addProductsCodeToCart(List<CartProductViewModel> products) async {
