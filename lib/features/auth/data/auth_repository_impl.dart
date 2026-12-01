@@ -103,8 +103,8 @@ class AuthRepositoryImpl implements AuthRepository {
       actionCodeSettings: ActionCodeSettings(
         url: 'https://smartcatalog-32439.web.app/reset-password',
         handleCodeInApp: true,
-        iOSBundleId: 'com.pcreat.smartCatalog',
-        androidPackageName: 'com.pcreat.smart_catalog',
+        iOSBundleId: 'com.pcreat.pideloya',
+        androidPackageName: 'com.pcreat.pideloya',
         androidInstallApp: true,
       ),
     );
